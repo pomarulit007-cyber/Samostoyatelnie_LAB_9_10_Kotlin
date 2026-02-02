@@ -1,8 +1,9 @@
-class Employee {
+class Employee : ReportGenerator {
     private var fullName: String = ""
     private var position: String = ""
     private var salary: Int = 0
     private var yearsOfExperience: Int = 0
+    private var currentTask: Task? = null
 
     fun setFullName(name: String) {
         fullName = name
@@ -45,5 +46,34 @@ class Employee {
 
     fun getYearsOfExperience(): Int {
         return yearsOfExperience
+    }
+
+    fun assignTask(newTask: Task) {
+        if (currentTask != null && !currentTask!!.isCompleted) {
+            println("Сотрудник уже занят задачей '${currentTask!!.title}'")
+        } else {
+            currentTask = newTask
+            println("Задача '${newTask.title}' назначена сотруднику $fullName")
+        }
+    }
+
+    fun getCurrentTask(): Task? {
+        return currentTask
+    }
+
+    override fun generateReport(): String {
+        val taskInfo = currentTask?.let {
+            "Текущая задача: ${it.title} (${it.priority})"
+        } ?: "Текущая задача: нет"
+
+        return "==================================\n" +
+                "ОТЧЕТ О СОТРУДНИКЕ\n" +
+                "==================================\n" +
+                "ФИО:           $fullName\n" +
+                "Должность:     $position\n" +
+                "Зарплата:      $salary руб.\n" +
+                "Опыт работы:   $yearsOfExperience лет\n" +
+                "$taskInfo\n" +
+                "=================================="
     }
 }

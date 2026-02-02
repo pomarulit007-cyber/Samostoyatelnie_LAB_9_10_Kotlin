@@ -30,4 +30,25 @@ fun main() {
     val task4 = task1.copy(priority = Priority.LOW)
     println("Копия task1 с LOW приоритетом: $task4")
     println("task1 == task4: ${task1 == task4}")
+
+    val employee = Employee()
+    employee.setFullName("Березкин Роман Александрович")
+    employee.setPosition("Старший разработчик")
+    employee.setSalary(120000)
+    employee.setYearsOfExperience(8)
+
+    val devDept = DevelopmentDepartment()
+    val testDept = TestingDepartment()
+
+    val reportGenerators: List<ReportGenerator> = listOf(
+        employee,
+        devDept,
+        testDept
+    )
+
+    for (i in reportGenerators.indices) {
+        println("Отчет #${i + 1}:")
+        println(reportGenerators[i].generateReport())
+        println()
+    }
 }
